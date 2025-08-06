@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Girlfriend Letter Creator</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #fff0f6;
+            color: #333;
+            max-width: 600px;
+            margin: 50px auto;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 0 20px 
+          rgba(255,182,193,0.4);
+        }
+        h1 {
+            color: #d6336c;
+            text-align: center;
+        }
+        label {
+            font-weight: 600;
+            margin-top: 15px;
+            display: block;
+        }
+        input[type="text"], textarea {
+            width: 100%;
+            padding: 8px;
+            margin-top: 6px;
+            font-size: 1rem;
+            border-radius: 6px;
+            border: 1px solid #d6336c;
+            resize: vertical;
+            font-family: inherit
+          }
+        textarea {
+            height: 100px;
+        }
+        button {
+            margin-top: 20px;
+            background-color: #d6336c;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            font-size: 1rem;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+            display: block;
+            width: 100%;
+        }
+        button:hover {
+            background-color: #b02252;
+        }
+        #letter-output {
+            margin-top: 30px;
+            padding: 20px;
+            background: #ffe6f0;
+            border-radius: 10px;
+            white-space: pre-wrap; /* preserve line breaks */
+            box-shadow: 0 0 10px rgba(214,51,108,0.3);
+        }
+        footer {
+            margin-top: 50px;
+            text-align: center;
+            font-size: 0.9rem;
+            color: #666;
+          }
+    </style>
+</head>
+<body>
+
+    <h1>Girlfriend Letter Creator</h1>
+    <form id="letterForm">
+        <label for="girlfriendName">Girlfriend's Name</label>
+        <input type="text" id="girlfriendName" name="girlfriendName" placeholder="e.g., Emily" required />
+
+        <label for="yourName">Your Name</label>
+        <input type="text" id="yourName" name="yourName" placeholder="e.g., John" required />
+
+        <label for="specialMemory">A special memory you share</label>
+        <textarea id="specialMemory" name="specialMemory" placeholder="Describe a special moment you had together..." required></textarea>
+<label for="yourName">Your Name</label>
+        <input type="text" id="yourName" name="yourName" placeholder="e.g., John" required />
+
+        <label for="specialMemory">A special memory you share</label>
+        <textarea id="specialMemory" name="specialMemory" placeholder="Describe a special moment you had together..." required></textarea>
+
+        <label for="qualities">Qualities you admire in her</label>
+        <textarea id="qualities" name="qualities" placeholder="What do you love most about her?" required></textarea>
+
+        <label for="futureWish">A wish/dream for your future together</label>
+        <textarea id="futureWish" name="futureWish" placeholder="What do you hope to share in the future?" required></textarea>
+<button type="submit">Generate Letter</button>
+    </form>
+
+    <div id="letter-output" style="display:none;"></div>
+<footer>Made with ❤️ to spread love letters</footer>
+
+    <script>
+        const form = document.getElementById('letterForm');
+        const output = document.getElementById('letter-output');
+
+        form.addEventListener('submit', function(event) {
+            event.preventDefault();
+
+            // Get form values
+            const girlfriendName = document.getElementById('girlfriendName').value.trim();
+            const yourName = document.getElementById('yourName').value.trim();
+            const specialMemory = document.getElementById('specialMemory').value.trim();
+            const qualities = document.getElementById('qualities').value.trim();
+            const futureWish = document.getElementById('futureWish').value.trim();
+
+            // Simple letter template
+            const letter = `
+Dear ${girlfriendName},
+I just wanted to take a moment to tell you how much you mean to me. Remember when ${specialMemory}? That moment will forever be etched in my heart.
+
+You have so many wonderful qualities that I admire: ${qualities}. You truly make my life better every day.
+
+Looking forward, I hope that we can ${futureWish} and build many more beautiful memories together.
+
+With all my love,
+
+          happy 3 years of love and 5 months !
+${yourName}
+            `;
+
+            output.style.display = 'block';
+            output.textContent = letter;
+            output.scrollIntoView({ behavior: 'smooth' });
+        });
+    </script>
+
+</body>
+</html>
